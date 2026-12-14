@@ -8,7 +8,7 @@ class Link(Base):
     __tablename__ = 'link'
 
     id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
-    original_link: Mapped[str] = mapped_column(String(150))
-    short_link: Mapped[str] = mapped_column(String(50))
+    long_link: Mapped[str] = mapped_column(String(150))
+    code: Mapped[str] = mapped_column(String(10))
 
 link = Link()
