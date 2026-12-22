@@ -1,4 +1,4 @@
-from fastapi import APIRouter, Depends
+from fastapi import APIRouter, Depends, HTTPException, Body
 from sqlalchemy.orm import Session
 
 from sqlalchemy import select
@@ -13,7 +13,7 @@ links_router = APIRouter(tags=['links'])
 
 
 @links_router.post('/links')
-def create_short_link(url: str, session: Session = Depends(get_session)) -> dict[str, str]:
+def create_short_link(url: str = Body(embed=True), session: Session = Depends(get_session)) -> dict[str, str]:
     vault = string.digits + string.ascii_lowercase
     code = ''.join(random.choices(vault, k=10))
     link = Link(long_link=url, code=code)
@@ -25,4 +25,6 @@ def create_short_link(url: str, session: Session = Depends(get_session)) -> dict
 @links_router.get('/{code}')
 def get_code(code: str, session: Session = Depends(get_session)):
     long_link = session.scalar(select(Link).where(Link.code == code))
+    if long_link is None:
+        raise HTTPException(status_code=404, detail="Link not found")
     return RedirectResponse(long_link.long_link)
