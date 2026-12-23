@@ -14,6 +14,8 @@ links_router = APIRouter(tags=['links'])
 
 @links_router.post('/links')
 def create_short_link(url: str = Body(embed=True), session: Session = Depends(get_session)) -> dict[str, str]:
+    if not url.startswith("http://") and not url.startswith("https://"):
+        raise HTTPException(status_code=422, detail="Invalid URL")
     vault = string.digits + string.ascii_lowercase
     code = ''.join(random.choices(vault, k=10))
     link = Link(long_link=url, code=code)
