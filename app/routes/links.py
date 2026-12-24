@@ -6,6 +6,7 @@ from fastapi.responses import RedirectResponse
 
 from app.models.models import Link
 from app.db.database import get_session
+from app.config import settings
 import string
 import random
 
@@ -22,7 +23,7 @@ def create_short_link(url: str = Body(embed=True), session: Session = Depends(ge
     session.add(link)
     session.commit()
     session.refresh(link)
-    return {"short_url": f'http://127.0.0.1:8000/{code}'}
+    return {"short_url": f'{settings.host}:{settings.port}/{code}'}
 
 @links_router.get('/{code}')
 def get_code(code: str, session: Session = Depends(get_session)):

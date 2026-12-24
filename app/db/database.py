@@ -1,7 +1,8 @@
 from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker
+from app.config import dbsettings
 
-engine = create_engine('postgresql+psycopg://postgres:postgres@localhost:5432/url_short')
+engine = create_engine(dbsettings.pg_dsn)
 
 session_maker = sessionmaker(autocommit=False, autoflush=False, bind=engine)
 
